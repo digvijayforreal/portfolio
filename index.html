@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Digvijay Mali · AI/ML Engineer</title>
+  <meta name="description" content="Digvijay Mali, AI/ML Engineer from Mumbai. RAG chatbots, LangGraph multi-agent systems, reinforcement learning from scratch and ML models in Python." />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta property="og:title" content="Digvijay Mali · AI/ML Engineer" />
+  <meta property="og:description" content="A manga-styled, scroll-driven portfolio written live by AI agents." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/228698760?v=4" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23ff2e4d'/%3E%3Ctext x='32' y='44' font-family='Impact,sans-serif' font-size='34' text-anchor='middle' fill='%23fff'%3EDM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Theme before paint (avoids flash) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('dm-theme');
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'pop' : 'ink';
+        d.dataset.theme = t;
+      } catch (e) { d.dataset.theme = 'ink'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Scroll progress = "training" progress -->
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-head" id="siteHead">
+    <a class="logo" href="#top" aria-label="Digvijay Mali, back to top">DM<span>/</span></a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#about">Origin</a>
+      <a href="#experience">Training Arc</a>
+      <a href="#projects">Boss Battles</a>
+      <a href="#skills">Jutsu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color mode" aria-pressed="false">
+        <span class="tt-icon" aria-hidden="true"></span><span class="tt-label">Ink</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Multiplayer-style agent cursors that "write" the page -->
+  <div class="cursors" id="cursors" aria-hidden="true"></div>
+
+  <!-- Training HUD -->
+  <div class="hud" aria-hidden="true">
+    <span class="hud-dot"></span>
+    <span class="hud-train">train<b>digvijay-v26</b></span>
+    <span>epoch <b id="hudEpoch">000</b>/100</span>
+    <span class="hud-hide-sm">loss <b id="hudLoss">2.302</b></span>
+    <span>acc <b id="hudAcc">00.0</b>%</span>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="nn" id="nn" aria-hidden="true"></canvas>
+      <div class="speedlines" aria-hidden="true"></div>
+      <p class="vert-jp" aria-hidden="true">人工知能エンジニア</p>
+
+      <div class="hero-inner">
+        <p class="kicker" data-w data-hero>第0話 · Chapter 00 · Booting model…</p>
+        <h1 class="hero-title">
+          <span class="line" data-w data-hero>Digvijay</span>
+          <span class="line line-accent" data-w data-hero>Mali</span>
+        </h1>
+        <p class="hero-role" data-w data-hero>AI/ML Engineer · RAG chatbots, LangGraph agents &amp; RL from scratch.</p>
+
+        <div class="bubble hero-bubble" data-draw data-hero>
+          <p data-w data-hero>Yo! I train models and ship agents. Keep scrolling, my agents are writing this page live.</p>
+        </div>
+
+        <div class="hero-cta" data-draw data-hero>
+          <a class="btn magnetic" href="#projects">See boss battles</a>
+          <a class="btn btn-ghost magnetic" href="Digvijay_Mali_Resume_AIML.pdf" download>Download resume</a>
+        </div>
+      </div>
+
+      <span class="sfx sfx-hero" aria-hidden="true">ドン!</span>
+      <a class="scroll-hint" href="#about"><span>scroll to train</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>LangChain ✦ LangGraph ✦ PyTorch ✦ FastAPI ✦ RAG ✦ XGBoost ✦ Scikit-learn ✦ LangSmith ✦ MongoDB Atlas ✦ Groq ✦ PPO ✦ Redis ✦&nbsp;</span>
+        <span>LangChain ✦ LangGraph ✦ PyTorch ✦ FastAPI ✦ RAG ✦ XGBoost ✦ Scikit-learn ✦ LangSmith ✦ MongoDB Atlas ✦ Groq ✦ PPO ✦ Redis ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="chapter" id="about" aria-labelledby="about-h">
+      <header class="sec-head">
+        <span class="sec-jp" aria-hidden="true">第1話</span>
+        <h2 id="about-h" data-w>Chapter 01 · Origin</h2>
+      </header>
+
+      <div class="page about-grid">
+        <figure class="panel panel-a p-avatar" data-draw style="--rot:-1.2deg">
+          <div class="avatar">
+            <img src="https://avatars.githubusercontent.com/u/228698760?v=4" width="460" height="460" loading="lazy" decoding="async" alt="Portrait of Digvijay Mali" />
+          </div>
+          <figcaption data-w>Mumbai, India · B.Tech IT, class of 2026</figcaption>
+          <span class="sfx sfx-sm" style="--r:10deg" aria-hidden="true">ゴゴゴ</span>
+        </figure>
+
+        <div class="panel panel-b p-story" data-draw style="--rot:.8deg">
+          <div class="bubble">
+            <p data-w>I'm Digvijay, a fresh B.Tech IT graduate and AI/ML intern who builds RAG chatbots, AI agents and ML models in Python.</p>
+          </div>
+          <p class="narration" data-w>My toolkit: LangChain, LangGraph, FastAPI and Scikit-learn. I like building things end-to-end, from the model to the API to the dashboard someone actually uses.</p>
+          <p class="narration" data-w>Current quest: an entry-level AI/ML Engineer role where I can ship agents that solve real problems.</p>
+        </div>
+
+        <div class="panel panel-c p-stats" data-draw style="--rot:-.6deg">
+          <dl class="stats">
+            <div><dt data-w>Internships</dt><dd data-w>3</dd></div>
+            <div><dt data-w>Public repos</dt><dd data-w>20+</dd></div>
+            <div><dt data-w>RL win rate (Catch)</dt><dd data-w>100%</dd></div>
+            <div><dt data-w>Oracle GenAI cert</dt><dd data-w>2025</dd></div>
+          </dl>
+        </div>
+
+        <div class="panel panel-a p-edu" data-draw style="--rot:.5deg">
+          <p class="label-mono" data-w>// education.json</p>
+          <h3 data-w>St. John College of Engineering &amp; Management</h3>
+          <p data-w>B.Tech in Information Technology · Palghar, Maharashtra · 2022 to 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="chapter" id="experience" aria-labelledby="exp-h">
+      <header class="sec-head">
+        <span class="sec-jp" aria-hidden="true">第2話</span>
+        <h2 id="exp-h" data-w>Chapter 02 · Training Arc</h2>
+      </header>
+
+      <ol class="page timeline">
+        <li class="panel panel-b xp" data-draw style="--rot:-.7deg">
+          <div class="xp-meta"><span class="xp-badge">LVL 3</span><span class="label-mono" data-w>Oct 2026 · Present</span></div>
+          <h3 data-w>AI/ML Intern · Gray Matrix Solutions</h3>
+          <ul>
+            <li data-w>Worked on live client project iHAT (Netcore chatbot): updated campaign flows and fixed webhook bugs.</li>
+            <li data-w>Tested chatbot flows end-to-end, built a reminder scheduler and an offline flow simulator.</li>
+            <li data-w>Built a RAG chatbot, a memory chatbot and LangGraph multi-agent apps with FastAPI and Groq.</li>
+          </ul>
+          <span class="sfx sfx-sm" style="--r:-12deg" aria-hidden="true">EXP+</span>
+        </li>
+        <li class="panel panel-c xp" data-draw style="--rot:.6deg">
+          <div class="xp-meta"><span class="xp-badge">LVL 2</span><span class="label-mono" data-w>May 2026 · 3 months</span></div>
+          <h3 data-w>AI Intern · Shapoorji Pallonji</h3>
+          <ul>
+            <li data-w>Used AI tools (ChatGPT, Claude, Gamma) to research industry trends, policies and regulations.</li>
+            <li data-w>Turned research into actionable insights and professional PowerPoint presentations.</li>
+            <li data-w>Supported strategic decision-making for ongoing projects with clear, simple findings.</li>
+          </ul>
+        </li>
+        <li class="panel panel-a xp" data-draw style="--rot:-.4deg">
+          <div class="xp-meta"><span class="xp-badge">LVL 1</span><span class="label-mono" data-w>July 2024 · 6 months</span></div>
+          <h3 data-w>AI/ML Virtual Intern · YBI Foundation</h3>
+          <ul>
+            <li data-w>Applied core machine learning algorithms on real-world datasets through hands-on projects.</li>
+            <li data-w>Performed data preprocessing and visualization using Python, Pandas, NumPy and Matplotlib.</li>
+            <li data-w>Built and evaluated ML models with Scikit-learn using standard evaluation metrics.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PROJECTS (pinned horizontal) ============ -->
+    <section class="chapter projects" id="projects" aria-labelledby="proj-h">
+      <div class="h-pin">
+        <div class="h-sticky">
+          <header class="sec-head">
+            <span class="sec-jp" aria-hidden="true">第3話</span>
+            <h2 id="proj-h" data-w>Chapter 03 · Boss Battles</h2>
+          </header>
+
+          <div class="h-track">
+            <article class="panel panel-a card" data-draw>
+              <div class="card-top"><span>#01</span><span>2026</span></div>
+              <h3 data-w>DevBox</h3>
+              <p class="card-sub" data-w>Multi-Agent AI Assistant</p>
+              <p data-w>A Windows assistant built on LangGraph. A triage agent routes each task to one of 3 specialist agents, with human approval for risky actions, Groq/OpenAI model switching and LangSmith tracing.</p>
+              <ul class="tags"><li>LangGraph</li><li>Groq</li><li>OpenAI</li><li>LangSmith</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/DevBox" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">ZAP!</span>
+            </article>
+
+            <article class="panel panel-b card" data-draw>
+              <div class="card-top"><span>#02</span><span>2026</span></div>
+              <h3 data-w>Codebase Onboarding Agent</h3>
+              <p class="card-sub" data-w>AI Code Guide</p>
+              <p data-w>Point it at any Git repo: it ranks files by difficulty and gives a guided tour. Hybrid search (embeddings + BM25) and a Groq LLM answer code questions with citations.</p>
+              <ul class="tags"><li>RAG</li><li>BM25</li><li>Embeddings</li><li>Groq</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">SCAN!</span>
+            </article>
+
+            <article class="panel panel-c card" data-draw>
+              <div class="card-top"><span>#03</span><span>2026</span></div>
+              <h3 data-w>Multi-Game RL Agent</h3>
+              <p class="card-sub" data-w>Reinforcement learning from scratch</p>
+              <p data-w>One neural network that plays multiple games, trained with PPO in PyTorch, built up from Q-learning and DQN. 100% win rate on Catch, 99% on Reach on unseen games, with a live dashboard.</p>
+              <ul class="tags"><li>PyTorch</li><li>PPO</li><li>DQN</li><li>Q-learning</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/rl-from-scratch" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">WIN!</span>
+            </article>
+
+            <article class="panel panel-a card" data-draw>
+              <div class="card-top"><span>#04</span><span>2026</span></div>
+              <h3 data-w>CRM Lead Intelligence</h3>
+              <p class="card-sub" data-w>GenAI + ML</p>
+              <p data-w>An AI CRM with FastAPI, React and an XGBoost model for real-time lead scoring, plus an LLM insight engine for sales tips. Live dashboards on Render and Netlify.</p>
+              <ul class="tags"><li>XGBoost</li><li>FastAPI</li><li>React</li><li>LLM</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/Crm-lead-intelligence" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">BOOM!</span>
+            </article>
+
+            <article class="panel panel-b card" data-draw>
+              <div class="card-top"><span>#05</span><span>2026</span></div>
+              <h3 data-w>DocuQuery RAG</h3>
+              <p class="card-sub" data-w>Vector vs keyword search</p>
+              <p data-w>Agentic RAG chatbot that compares vector search against keyword search on speed, token cost and relevance.</p>
+              <ul class="tags"><li>FastAPI</li><li>GPT</li><li>Jina</li><li>MongoDB Atlas</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/docuquery-rag-vector-vs-keyword-" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">VS!</span>
+            </article>
+
+            <article class="panel panel-c card" data-draw>
+              <div class="card-top"><span>#06</span><span>2026</span></div>
+              <h3 data-w>LangGraph Supervisor</h3>
+              <p class="card-sub" data-w>Multi-agent platform</p>
+              <p data-w>Intelligent agent routing, answer review, ReAct tool execution and real-time workflow visualization.</p>
+              <ul class="tags"><li>LangGraph</li><li>FastAPI</li><li>Groq</li><li>Gemini</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/langgraph-supervisor-react" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">GO!</span>
+            </article>
+
+            <article class="panel panel-a card" data-draw>
+              <div class="card-top"><span>#07</span><span>2026</span></div>
+              <h3 data-w>ClipStudio</h3>
+              <p class="card-sub" data-w>AI short-form clip maker</p>
+              <p data-w>Turns YouTube videos or local files into vertical Shorts, Reels and TikToks with Whisper word-by-word captions in Hindi, English or Hinglish.</p>
+              <ul class="tags"><li>Whisper</li><li>Python</li><li>Video</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/clip-studio" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">CUT!</span>
+            </article>
+
+            <article class="panel panel-b card" data-draw>
+              <div class="card-top"><span>#08</span><span>2026</span></div>
+              <h3 data-w>AI Terminal Translator</h3>
+              <p class="card-sub" data-w>VS Code extension</p>
+              <p data-w>Turns terminal errors into human-readable explanations and suggests fixes in real time using an LLM via OpenRouter.</p>
+              <ul class="tags"><li>VS Code API</li><li>OpenRouter</li><li>JavaScript</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">FIX!</span>
+            </article>
+
+            <article class="panel panel-c card" data-draw>
+              <div class="card-top"><span>#09</span><span>2026</span></div>
+              <h3 data-w>Sky Limit</h3>
+              <p class="card-sub" data-w>Local-first AI assistant</p>
+              <p data-w>Personal assistant with Groq and Gemini support, persistent chat history, explicit memory, web search and approval-based email automation.</p>
+              <ul class="tags"><li>Groq</li><li>Gemini</li><li>Memory</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/sky_limit" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">FLY!</span>
+            </article>
+
+            <article class="panel panel-a card" data-draw>
+              <div class="card-top"><span>#10</span><span>2025</span></div>
+              <h3 data-w>CyberSleuth</h3>
+              <p class="card-sub" data-w>Threat detection system</p>
+              <p data-w>Python platform for real-time network monitoring that uses ML models to detect threats, with interactive visualizations for fast analysis.</p>
+              <ul class="tags"><li>Python</li><li>ML</li><li>Security</li></ul>
+              <a class="card-link" href="https://github.com/digvijayforreal/CyberSleuth" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">→</span></a>
+              <span class="card-sfx" aria-hidden="true">ALERT!</span>
+            </article>
+
+            <a class="panel card card-more" data-draw href="https://github.com/digvijayforreal?tab=repositories" target="_blank" rel="noopener">
+              <span class="sec-jp" aria-hidden="true">続く</span>
+              <span class="more-title" data-w>More arcs on GitHub</span>
+              <span class="more-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="chapter" id="skills" aria-labelledby="skills-h">
+      <header class="sec-head">
+        <span class="sec-jp" aria-hidden="true">第4話</span>
+        <h2 id="skills-h" data-w>Chapter 04 · Jutsu Scrolls</h2>
+      </header>
+
+      <div class="page skills-grid">
+        <div class="panel panel-a jutsu" data-draw style="--rot:-.6deg">
+          <p class="label-mono" data-w>jutsu.ai_ml</p>
+          <h3 data-w>AI / ML</h3>
+          <ul class="chips">
+            <li style="--i:0">Machine Learning</li><li style="--i:1">Scikit-learn</li><li style="--i:2">XGBoost</li><li style="--i:3">PyTorch</li><li style="--i:4">NumPy</li><li style="--i:5">Pandas</li><li style="--i:6">Matplotlib</li>
+          </ul>
+        </div>
+        <div class="panel panel-b jutsu" data-draw style="--rot:.7deg">
+          <p class="label-mono" data-w>jutsu.genai</p>
+          <h3 data-w>Generative AI</h3>
+          <ul class="chips">
+            <li style="--i:0">LLMs</li><li style="--i:1">RAG</li><li style="--i:2">AI Agents</li><li style="--i:3">LangChain</li><li style="--i:4">LangGraph</li><li style="--i:5">LangSmith</li>
+          </ul>
+        </div>
+        <div class="panel panel-c jutsu" data-draw style="--rot:.4deg">
+          <p class="label-mono" data-w>jutsu.backend</p>
+          <h3 data-w>Backend &amp; Tools</h3>
+          <ul class="chips">
+            <li style="--i:0">FastAPI</li><li style="--i:1">REST APIs</li><li style="--i:2">MongoDB Atlas</li><li style="--i:3">Redis</li><li style="--i:4">Git / GitHub</li><li style="--i:5">Streamlit</li><li style="--i:6">Jupyter</li><li style="--i:7">VS Code</li>
+          </ul>
+        </div>
+        <div class="panel panel-a jutsu" data-draw style="--rot:-.5deg">
+          <p class="label-mono" data-w>jutsu.languages</p>
+          <h3 data-w>Languages &amp; Soft Skills</h3>
+          <ul class="chips">
+            <li style="--i:0">Python</li><li style="--i:1">JavaScript</li><li style="--i:2">HTML</li><li style="--i:3">CSS</li><li style="--i:4">Leadership</li><li style="--i:5">Teamwork</li><li style="--i:6">Problem Solving</li>
+          </ul>
+        </div>
+
+        <figure class="panel panel-b loss" data-draw>
+          <figcaption>
+            <span class="label-mono" data-w>plot(loss_curve)</span>
+            <span data-w>My learning curve: steep start, still converging.</span>
+          </figcaption>
+          <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="A decreasing training loss curve">
+            <g class="grid-lines">
+              <line x1="0" y1="50" x2="600" y2="50" /><line x1="0" y1="100" x2="600" y2="100" /><line x1="0" y1="150" x2="600" y2="150" />
+            </g>
+            <path class="loss-path" data-path d="M10 18 C40 22 60 80 90 104 S130 126 160 138 S205 142 240 156 S300 158 340 167 S420 170 470 176 S560 180 590 181" />
+          </svg>
+          <div class="axis"><span>epoch 0</span><span>2022</span><span>2024</span><span>now</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="chapter" id="quests" aria-labelledby="quests-h">
+      <header class="sec-head">
+        <span class="sec-jp" aria-hidden="true">第5話</span>
+        <h2 id="quests-h" data-w>Chapter 05 · Side Quests</h2>
+      </header>
+
+      <div class="page quests-grid">
+        <div class="panel panel-c quest" data-draw style="--rot:-.8deg">
+          <span class="quest-star" aria-hidden="true">★</span>
+          <h3 data-w>OCI 2025 Certified Generative AI Professional</h3>
+          <p class="label-mono" data-w>Oracle · Dec 2025</p>
+        </div>
+        <div class="panel panel-a quest" data-draw style="--rot:.6deg">
+          <span class="quest-star" aria-hidden="true">★</span>
+          <h3 data-w>Tata GenAI Powered Data Analytics Job Simulation</h3>
+          <p class="label-mono" data-w>Forage · Aug 2025</p>
+        </div>
+        <div class="panel panel-b quest" data-draw style="--rot:-.4deg">
+          <span class="quest-star" aria-hidden="true">★</span>
+          <h3 data-w>IBM AI Fundamentals &amp; Cybersecurity Fundamentals</h3>
+          <p class="label-mono" data-w>IBM SkillsBuild · Nov to Dec 2024</p>
+        </div>
+        <div class="panel panel-a quest quest-wide" data-draw style="--rot:.3deg">
+          <span class="quest-star" aria-hidden="true">♛</span>
+          <h3 data-w>Leadership</h3>
+          <p data-w>Joint Head, Megaleio National Level Tech Fest, SJCEM</p>
+          <p data-w>Tech Coordinator, IT Students' Association, SJCEM</p>
+        </div>
+        <div class="panel panel-c quest quest-wide" data-draw style="--rot:-.3deg">
+          <span class="quest-star" aria-hidden="true">🏆</span>
+          <h3 data-w>Trophies</h3>
+          <p data-w>1st Rank · IPTA 2025</p>
+          <p data-w>2nd Rank · MU Youth Festival 2025 (Short Film)</p>
+          <p data-w>3rd Rank · MU Youth Festival 2023 (Play)</p>
+        </div>
+      </div>
+      <span class="sfx sfx-mid" style="--r:-6deg" aria-hidden="true">バーン!</span>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="chapter contact" id="contact" aria-labelledby="contact-h">
+      <header class="sec-head">
+        <span class="sec-jp" aria-hidden="true">最終話</span>
+        <h2 id="contact-h" data-w>Final Chapter · Recruit me</h2>
+      </header>
+
+      <div class="panel panel-b contact-panel" data-draw>
+        <p class="contact-big" data-w>Let's build the next arc together.</p>
+        <p data-w>Open to entry-level AI/ML Engineer roles. My inbox is open, and I reply fast.</p>
+        <div class="contact-links">
+          <a class="btn magnetic" href="mailto:digvijaymali1212@gmail.com">digvijaymali1212@gmail.com</a>
+          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/digvijay-mali18" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/digvijayforreal" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost magnetic" href="Digvijay_Mali_Resume_AIML.pdf" download>Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="tsuzuku" aria-hidden="true">つづく</p>
+    <p>© 2026 Digvijay Mali · Hand-drawn in HTML, CSS &amp; vanilla JS · To be continued…</p>
+  </footer>
+</body>
+</html>
